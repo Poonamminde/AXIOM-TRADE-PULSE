@@ -28,7 +28,7 @@ export default function NewPairsHeader({ category }: HeaderProps) {
         {categoryLabels[category]}
       </span>
 
-      <div className="overflow-hidden whitespace-nowrap border border-border flex flex-row h-[28px] pl-[4px] gap-[6px] justify-start items-center rounded-full hover:bg-primaryStroke/35 transition-colors duration-125 cursor-pointer">
+      <div className="overflow-hidden whitespace-nowrap border border-[#22242d] flex flex-row h-[28px] pl-[4px] gap-[6px] justify-start items-center rounded-full hover:bg-primaryStroke/35 transition-colors duration-125 cursor-pointer">
         <span className="flex items-center text-textTertiary">
           <Zap size={14} strokeWidth={2} />
         </span>
@@ -51,7 +51,7 @@ export default function NewPairsHeader({ category }: HeaderProps) {
           className="shrink-0"
         />
 
-        <div className="border-l border-border flex h-full pr-[2px] pl-[2px] gap-[3px] justify-center items-center">
+        <div className="border-l border-[#22242d] flex h-full pr-[2px] pl-[2px] gap-[3px] justify-center items-center">
           {PRESETS.map((preset, index) => {
             const isActive = preset === activePreset;
 
@@ -61,25 +61,22 @@ export default function NewPairsHeader({ category }: HeaderProps) {
                   type="button"
                   onClick={() => setActivePreset(preset)}
                   className={`group w-[22px] h-[22px] flex justify-center items-center transition-colors duration-125
-                  ${
-                    index === PRESETS.length - 1
+                  ${index === PRESETS.length - 1
                       ? "rounded-r-full rounded-l-[4px]"
                       : "rounded-[4px]"
-                  }
-                  ${
-                    isActive
+                    }
+                  ${isActive
                       ? "hover:bg-[#526FFF]/10"
                       : "hover:bg-primaryStroke/60"
-                  }
+                    }
                 `}
                 >
                   <span
                     className={`text-[12px] font-medium transition-colors duration-125
-                    ${
-                      isActive
+                    ${isActive
                         ? "text-[#526FFF] hover:text-primaryBlueHover"
                         : "text-textSecondary"
-                    }
+                      }
                   `}
                   >
                     {preset}

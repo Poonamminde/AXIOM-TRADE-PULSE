@@ -17,7 +17,7 @@ export default function ActionFooter() {
   const { applyFilters } = useFilter();
 
   return (
-    <div className="border-t border-border hidden sm:flex w-full h-[68px] justify-between items-center p-[16px] pb-[20px] z-50">
+    <div className="border-t border-[#22242d] hidden sm:flex w-full h-[68px] justify-between items-center p-[16px] pb-[20px] z-50">
       {/* Left actions */}
       <div className="flex flex-row justify-start items-center gap-[16px]">
         {leftActions.map((action) => (

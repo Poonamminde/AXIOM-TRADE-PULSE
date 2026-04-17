@@ -5,12 +5,12 @@ import { memo, useMemo, useState, useRef, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
 import { cn, formatLargeNumber } from "@/lib/utils";
 import type { Token } from "@/types/token";
-import { 
-  PenLine, 
-  Globe, 
-  Search, 
-  Camera, 
-  Copy, 
+import {
+  PenLine,
+  Globe,
+  Search,
+  Camera,
+  Copy,
   TrendingUp,
   CalendarDays,
   Crosshair,
@@ -65,15 +65,15 @@ export const TokenCard = memo(function TokenCard({
 
   return (
     <div className="hover:bg-[#22242d80]">
-    <div
-      className={cn(
-        "group relative w-full overflow-hidden",
-        "bg-backgroundSecondary border-b border-border",
-        "hover:bg-backgroundecondary/80 transition-all duration-300 p-1"
-      )}
-    >
+      <div
+        className={cn(
+          "group relative w-full overflow-hidden",
+          "bg-backgroundSecondary border-b border-[#22242d]",
+          "hover:bg-backgroundecondary/80 transition-all duration-300 p-1"
+        )}
+      >
 
-      <div className="absolute right-1 top-1 bottom-1 w-[116px] box-border z-10 flex flex-col justify-between gap-[4px] text-right bg-[#526fff06] text-xs
+        <div className="absolute right-1 top-1 bottom-1 w-[116px] box-border z-10 flex flex-col justify-between gap-[4px] text-right bg-[#526fff06] text-xs
         hover:bg-[#526fff12] hover:shadow-[0_0_40px_16px_rgba(255,255,255,0.15)] rounded-sm py-2">
           <div>
             <Stat label="MC" value={`$${formatLargeNumber(token.marketCap)}`} color="text-[#2A87B5]" />
@@ -85,172 +85,172 @@ export const TokenCard = memo(function TokenCard({
               0 SOL
             </div>
           </div>
-      </div>
+        </div>
 
-      <div className="flex gap-[12px]">
-        <div className="flex flex-col gap-1 shrink-0">
-          <ImagePopover imageUrl={token.logoUrl || "/placeholder.png"} alt={token.symbol}>
-            <div className="p-[2px] border-[1px] border-yellow-500 rounded-sm">
-              <div className="relative w-[74px] h-[74px] shrink-0 bg-[#B2EDC7] p-1 border border-yellow-200">
-                <Image
-                  src={token.logoUrl || "/placeholder.png"}
-                  alt={token.symbol}
-                  fill
-                  className="rounded-[4px] object-cover"
-                />
-              </div>
+        <div className="flex gap-[12px]">
+          <div className="flex flex-col gap-1 shrink-0">
+            <ImagePopover imageUrl={token.logoUrl || "/placeholder.png"} alt={token.symbol}>
+              <div className="p-[2px] border-[1px] border-yellow-500 rounded-sm">
+                <div className="relative w-[74px] h-[74px] shrink-0 bg-[#B2EDC7] p-1 border border-yellow-200">
+                  <Image
+                    src={token.logoUrl || "/placeholder.png"}
+                    alt={token.symbol}
+                    fill
+                    className="rounded-[4px] object-cover"
+                  />
+                </div>
 
-              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity pointer-events-none">
-                <Camera size={24} className="text-white" />
+                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity pointer-events-none">
+                  <Camera size={24} className="text-white" />
+                </div>
               </div>
+            </ImagePopover>
+            <div className="flex items-center gap-1 max-w-[74px]">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigator.clipboard.writeText(token.address);
+                }}
+                className="flex items-center gap-1 text-[10px] text-textTertiary hover:text-textSecondary truncate"
+                title={token.address}
+              >
+                <span className="truncate text-xs text-gray-500">
+                  {token.address.slice(0, 6)}...{token.address.slice(-4)}
+                </span>
+              </button>
             </div>
-          </ImagePopover>
-          <div className="flex items-center gap-1 max-w-[74px]">
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                navigator.clipboard.writeText(token.address);
-              }}
-              className="flex items-center gap-1 text-[10px] text-textTertiary hover:text-textSecondary truncate"
-              title={token.address}
-            >
-              <span className="truncate text-xs text-gray-500">
-                {token.address.slice(0, 6)}...{token.address.slice(-4)}
+          </div>
+
+          <div className="flex flex-col flex-1 min-w-0 gap-[6px]">
+            <div className="flex items-center gap-[6px] min-w-0">
+              <span className="truncate text-[16px] font-medium text-textPrimary">
+                {token.symbol}
               </span>
-            </button>
-          </div>
-        </div>
 
-        <div className="flex flex-col flex-1 min-w-0 gap-[6px]">
-          <div className="flex items-center gap-[6px] min-w-0">
-            <span className="truncate text-[16px] font-medium text-textPrimary">
-              {token.symbol}
-            </span>
-
-            <button
-              onClick={(e) => e.stopPropagation()}
-              className="flex items-center gap-[4px]
+              <button
+                onClick={(e) => e.stopPropagation()}
+                className="flex items-center gap-[4px]
                 text-textTertiary hover:text-primaryBlueHover truncate"
-            >
-              <span className="truncate max-w-[68px] text-sm text-gray-500">{token.name}</span>
-              <Copy size={14} className="text-gray-500" />
-            </button>
-          </div>
+              >
+                <span className="truncate max-w-[68px] text-sm text-gray-500">{token.name}</span>
+                <Copy size={14} className="text-gray-500" />
+              </button>
+            </div>
 
-          <div className="flex gap-[8px]">
-            <IconLink href='#' className="text-blue-400 hover:text-blue-300">
-              <User size={12} />
-            </IconLink>
-            <IconLink href='#' className="hover:text-blue-400">
-              <Briefcase size={12} />
-            </IconLink>
-            <IconLink href='#' className="hover:text-blue-400">
-              <Pill size={12} />
-            </IconLink>
-            <IconLink href={twitter} className="hover:text-blue-400">
-              <PenLine size={12} />
-            </IconLink>
+            <div className="flex gap-[8px]">
+              <IconLink href='#' className="text-blue-400 hover:text-blue-300">
+                <User size={12} />
+              </IconLink>
+              <IconLink href='#' className="hover:text-blue-400">
+                <Briefcase size={12} />
+              </IconLink>
+              <IconLink href='#' className="hover:text-blue-400">
+                <Pill size={12} />
+              </IconLink>
+              <IconLink href={twitter} className="hover:text-blue-400">
+                <PenLine size={12} />
+              </IconLink>
 
-            <IconLink
-              href={website}
-               className="hover:text-blue-400"
-            >
-              <Globe size={12} className="hover:text-blue-300"/>
-            </IconLink>
+              <IconLink
+                href={website}
+                className="hover:text-blue-400"
+              >
+                <Globe size={12} className="hover:text-blue-300" />
+              </IconLink>
 
-            <IconLink
-              href={explorer}
-              className="text-textSecondary hover:text-primaryBlueHover"
-            >
-              <Search size={12}/>
-            </IconLink>
-          </div>
-          <div className="flex items-center gap-[4px]">
-            {token.proTraders !== undefined && (
-              <Tooltip text="Pro Traders">
-                <div className="flex items-center gap-1">
-                  <Trophy size={16} className="text-gray-500" />
-                  <span className="text-xs">{formatLargeNumber(token.proTraders)}</span>
-                </div>
-              </Tooltip>
-            )}
-            {token.holders !== undefined && (
-              <Tooltip text="Holders">
-                <div className="flex items-center gap-1">
-                  <Users size={16} className="text-gray-500" />
-                  <span className="text-xs">{formatLargeNumber(token.holders)}</span>
-                </div>
-              </Tooltip>
-            )}
-            {token.transactions !== undefined && (
-              <Tooltip text="Transactions">
-                <div className="flex items-center gap-1">
-                  <Crosshair size={16} className="text-gray-500" />
-                  <span className="text-xs">{formatLargeNumber(token.transactions)}</span>
-                </div>
-              </Tooltip>
-            )}
-            {token.snipersHolding !== undefined && (
-              <Tooltip text="Snipers Holding">
-                <div className="flex items-center gap-1">
-                  <Ghost size={16} className="text-gray-500" />
-                  <span className="text-xs">{formatLargeNumber(token.snipersHolding)}</span>
-                </div>
-              </Tooltip>
-            )}
-            {token.kols !== undefined && (
-              <Tooltip text="KOLs">
-                <div className="flex items-center gap-1">
-                  <UserCheck size={16} className="text-gray-500" />
-                  <span className="text-xs">{formatLargeNumber(token.kols)}</span>
-                </div>
-              </Tooltip>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* BADGES - Bottom Line */}
-      <div className="flex flex-wrap gap-[4px] py-[6px]">
-        {(() => {
-          let badgeIndex = 0;
-          return (
-            <>
-              <Badge
-                icon={TrendingUp}
-                value={`${token.priceChange24h >= 0 ? '+' : ''}${token.priceChange24h.toFixed(1)}%`}
-                label="24h Price Change"
-                index={badgeIndex++}
-              />
-              {daysSince && (
-                <Badge
-                  icon={CalendarDays}
-                  value={`DS ${daysSince}`}
-                  label={token.category === "new-pairs" ? "Days Since Launch" : "Days Since Migration"}
-                  index={badgeIndex++}
-                />
+              <IconLink
+                href={explorer}
+                className="text-textSecondary hover:text-primaryBlueHover"
+              >
+                <Search size={12} />
+              </IconLink>
+            </div>
+            <div className="flex items-center gap-[4px]">
+              {token.proTraders !== undefined && (
+                <Tooltip text="Pro Traders">
+                  <div className="flex items-center gap-1">
+                    <Trophy size={16} className="text-gray-500" />
+                    <span className="text-xs">{formatLargeNumber(token.proTraders)}</span>
+                  </div>
+                </Tooltip>
               )}
               {token.holders !== undefined && (
+                <Tooltip text="Holders">
+                  <div className="flex items-center gap-1">
+                    <Users size={16} className="text-gray-500" />
+                    <span className="text-xs">{formatLargeNumber(token.holders)}</span>
+                  </div>
+                </Tooltip>
+              )}
+              {token.transactions !== undefined && (
+                <Tooltip text="Transactions">
+                  <div className="flex items-center gap-1">
+                    <Crosshair size={16} className="text-gray-500" />
+                    <span className="text-xs">{formatLargeNumber(token.transactions)}</span>
+                  </div>
+                </Tooltip>
+              )}
+              {token.snipersHolding !== undefined && (
+                <Tooltip text="Snipers Holding">
+                  <div className="flex items-center gap-1">
+                    <Ghost size={16} className="text-gray-500" />
+                    <span className="text-xs">{formatLargeNumber(token.snipersHolding)}</span>
+                  </div>
+                </Tooltip>
+              )}
+              {token.kols !== undefined && (
+                <Tooltip text="KOLs">
+                  <div className="flex items-center gap-1">
+                    <UserCheck size={16} className="text-gray-500" />
+                    <span className="text-xs">{formatLargeNumber(token.kols)}</span>
+                  </div>
+                </Tooltip>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* BADGES - Bottom Line */}
+        <div className="flex flex-wrap gap-[4px] py-[6px]">
+          {(() => {
+            let badgeIndex = 0;
+            return (
+              <>
                 <Badge
-                  icon={Crosshair}
-                  value={formatLargeNumber(token.holders)}
-                  label="Holders"
+                  icon={TrendingUp}
+                  value={`${token.priceChange24h >= 0 ? '+' : ''}${token.priceChange24h.toFixed(1)}%`}
+                  label="24h Price Change"
                   index={badgeIndex++}
                 />
-              )}
-              {token.snipersHolding !== undefined && token.holders && (
-                <Badge
-                  icon={Ghost}
-                  value={`${((token.snipersHolding / token.holders) * 100).toFixed(1)}%`}
-                  label="Snipers Holding"
-                  index={badgeIndex++}
-                />
-              )}
-            </>
-          );
-        })()}
+                {daysSince && (
+                  <Badge
+                    icon={CalendarDays}
+                    value={`DS ${daysSince}`}
+                    label={token.category === "new-pairs" ? "Days Since Launch" : "Days Since Migration"}
+                    index={badgeIndex++}
+                  />
+                )}
+                {token.holders !== undefined && (
+                  <Badge
+                    icon={Crosshair}
+                    value={formatLargeNumber(token.holders)}
+                    label="Holders"
+                    index={badgeIndex++}
+                  />
+                )}
+                {token.snipersHolding !== undefined && token.holders && (
+                  <Badge
+                    icon={Ghost}
+                    value={`${((token.snipersHolding / token.holders) * 100).toFixed(1)}%`}
+                    label="Snipers Holding"
+                    index={badgeIndex++}
+                  />
+                )}
+              </>
+            );
+          })()}
+        </div>
       </div>
-    </div>
     </div>
   );
 });
@@ -304,7 +304,7 @@ function ImagePopover({
             onMouseEnter={() => setShow(true)}
             onMouseLeave={() => setShow(false)}
           >
-            <div className="p-2 bg-backgroundTertiary border border-border rounded-[4px] shadow-lg pointer-events-auto max-h-[300px] overflow-y-auto">
+            <div className="p-2 bg-backgroundTertiary border border-[#22242d] rounded-[4px] shadow-lg pointer-events-auto max-h-[300px] overflow-y-auto">
               <div className="relative w-[200px] h-[200px] bg-[#B2EDC7] rounded-md">
                 <Image
                   src={imageUrl}
@@ -314,7 +314,7 @@ function ImagePopover({
                 />
               </div>
               <div className="text-sm font-medium text-gray-500 py-2">Similar Tokens</div>
-              <div className="flex align-center justify-between p-2 border border-border rounded-md gap-2 text-xs mb-2">
+              <div className="flex align-center justify-between p-2 border border-[#22242d] rounded-md gap-2 text-xs mb-2">
                 <div className="relative w-[30px] h-[30px] bg-[#B2EDC7] rounded-md">
                   <Image
                     src={imageUrl}
@@ -331,7 +331,7 @@ function ImagePopover({
                   </div>
                 </div>
               </div>
-              <div className="flex align-center justify-between p-2 border border-border rounded-md gap-2 text-xs mb-2">
+              <div className="flex align-center justify-between p-2 border border-[#22242d] rounded-md gap-2 text-xs mb-2">
                 <div className="relative w-[30px] h-[30px] bg-[#B2EDC7] rounded-md">
                   <Image
                     src={imageUrl}
@@ -397,7 +397,7 @@ function Badge({
 
   const badgeContent = (
     <div className={cn(
-      "flex items-center gap-[4px] h-[24px] px-[6px] rounded-full border border-border bg-gray-900",
+      "flex items-center gap-[4px] h-[24px] px-[6px] rounded-full border border-[#22242d] bg-gray-900",
       textColor,
     )}>
       {Icon && (

@@ -19,7 +19,7 @@ const tabs: Array<{ label: string; key: TokenCategory }> = [
 export default function FilterPanel() {
   const { isOpen, closeFilter, activeCategory, pendingFilters, updatePendingFilters, resetPendingFilters } = useFilter();
   const [activeTab, setActiveTab] = useState<TokenCategory>(activeCategory);
-  
+
   useEffect(() => {
     if (isOpen) {
       setActiveTab(activeCategory);
@@ -44,17 +44,17 @@ export default function FilterPanel() {
   if (!isOpen) return null;
 
   return (
-    <div 
+    <div
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50"
       onClick={closeFilter}
     >
-      <div 
-        className="flex flex-col w-[450px] h-[586px] border border-border rounded-sm shadow-lg bg-backgroundTertiary"
+      <div
+        className="flex flex-col w-[450px] h-[586px] border border-[#22242d] rounded-sm shadow-lg bg-backgroundTertiary"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-4 h-[44px] border-b border-border">
+        <div className="flex items-center justify-between px-4 h-[44px] border-b border-[#22242d]">
           <span className="text-sm font-medium text-textPrimary">Filters</span>
-          <button 
+          <button
             onClick={closeFilter}
             className="p-1 rounded hover:bg-secondaryStroke/30"
           >
@@ -62,17 +62,16 @@ export default function FilterPanel() {
           </button>
         </div>
 
-        <div className="flex items-center justify-between px-2 h-[36px] border-b border-border">
+        <div className="flex items-center justify-between px-2 h-[36px] border-b border-[#22242d]">
           <div className="flex gap-2">
             {tabs.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
                 className={`px-3 h-[28px] flex items-center gap-1 text-sm font-medium
-                  ${
-                    activeTab === tab.key
-                      ? "text-white border-b-2 border-textPrimary"
-                      : "text-gray-300 hover:bg-primaryStroke/30"
+                  ${activeTab === tab.key
+                    ? "text-white border-b-2 border-textPrimary"
+                    : "text-gray-300 hover:bg-primaryStroke/30"
                   }`}
               >
                 {tab.label}
@@ -91,7 +90,7 @@ export default function FilterPanel() {
           </button>
         </div>
 
-        <div className="p-4 grid grid-cols-2 gap-4 border-b border-border">
+        <div className="p-4 grid grid-cols-2 gap-4 border-b border-[#22242d]">
           <Input
             label="Search Keywords"
             placeholder="keyword1, keyword2..."
@@ -110,73 +109,73 @@ export default function FilterPanel() {
           />
         </div>
 
-      <div className="flex-1 overflow-y-auto px-4 py-3
+        <div className="flex-1 overflow-y-auto px-4 py-3
         [&::-webkit-scrollbar]:hidden
         [-ms-overflow-style:none]
         [scrollbar-width:none]"
-      >
-        <Tabs activeCategory={activeTab} />
-        <div className="mb-4">
-          <Protocals
-            selectedProtocols={activeFilters.selectedProtocols}
-            onProtocolToggle={(protocol) => {
-              const newProtocols = activeFilters.selectedProtocols.includes(protocol)
-                ? activeFilters.selectedProtocols.filter((p) => p !== protocol)
-                : [...activeFilters.selectedProtocols, protocol];
-              updatePendingFilters(activeTab, { selectedProtocols: newProtocols });
-            }}
-            onSelectAll={() => {
-              const allProtocols = [
-                "Pump",
-                "Mayhem",
-                "Bonk",
-                "Bags",
-                "Moonshot",
-                "Heaven",
-                "Daos.fun",
-                "Candle",
-                "Sugar",
-                "Believe",
-                "Jupiter Studio",
-                "Moonit",
-                "Boop",
-                "LaunchLab",
-                "Dynamic BC",
-              ];
-              updatePendingFilters(activeTab, { selectedProtocols: allProtocols });
-            }}
-            onUnselectAll={() => {
-              updatePendingFilters(activeTab, { selectedProtocols: [] });
-            }}
-          />
-        </div>
-      <div className="mb-4">
-        <div className="flex justify-between items-center mb-2">
-          <span className="text-xs text-textSecondary">Quote Tokens</span>
-          <button
-            onClick={() => {
-              const allTokens = ["sol", "usdc", "usd1"];
-              updatePendingFilters(activeTab, { selectedQuoteTokens: allTokens });
-            }}
-            className="text-xs font-medium px-2 py-1 rounded-full bg-secondaryStroke/40 hover:bg-secondaryStroke/70"
-          >
-            Select All
-          </button>
-        </div>
+        >
+          <Tabs activeCategory={activeTab} />
+          <div className="mb-4">
+            <Protocals
+              selectedProtocols={activeFilters.selectedProtocols}
+              onProtocolToggle={(protocol) => {
+                const newProtocols = activeFilters.selectedProtocols.includes(protocol)
+                  ? activeFilters.selectedProtocols.filter((p) => p !== protocol)
+                  : [...activeFilters.selectedProtocols, protocol];
+                updatePendingFilters(activeTab, { selectedProtocols: newProtocols });
+              }}
+              onSelectAll={() => {
+                const allProtocols = [
+                  "Pump",
+                  "Mayhem",
+                  "Bonk",
+                  "Bags",
+                  "Moonshot",
+                  "Heaven",
+                  "Daos.fun",
+                  "Candle",
+                  "Sugar",
+                  "Believe",
+                  "Jupiter Studio",
+                  "Moonit",
+                  "Boop",
+                  "LaunchLab",
+                  "Dynamic BC",
+                ];
+                updatePendingFilters(activeTab, { selectedProtocols: allProtocols });
+              }}
+              onUnselectAll={() => {
+                updatePendingFilters(activeTab, { selectedProtocols: [] });
+              }}
+            />
+          </div>
+          <div className="mb-4">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-xs text-textSecondary">Quote Tokens</span>
+              <button
+                onClick={() => {
+                  const allTokens = ["sol", "usdc", "usd1"];
+                  updatePendingFilters(activeTab, { selectedQuoteTokens: allTokens });
+                }}
+                className="text-xs font-medium px-2 py-1 rounded-full bg-secondaryStroke/40 hover:bg-secondaryStroke/70"
+              >
+                Select All
+              </button>
+            </div>
 
-        <div>
-          <QuoteTokens
-            selectedTokens={activeFilters.selectedQuoteTokens}
-            onTokenToggle={(token) => {
-              const newTokens = activeFilters.selectedQuoteTokens.includes(token)
-                ? activeFilters.selectedQuoteTokens.filter((t) => t !== token)
-                : [...activeFilters.selectedQuoteTokens, token];
-              updatePendingFilters(activeTab, { selectedQuoteTokens: newTokens });
-            }}
-          />
+            <div>
+              <QuoteTokens
+                selectedTokens={activeFilters.selectedQuoteTokens}
+                onTokenToggle={(token) => {
+                  const newTokens = activeFilters.selectedQuoteTokens.includes(token)
+                    ? activeFilters.selectedQuoteTokens.filter((t) => t !== token)
+                    : [...activeFilters.selectedQuoteTokens, token];
+                  updatePendingFilters(activeTab, { selectedQuoteTokens: newTokens });
+                }}
+              />
+            </div>
+          </div>
         </div>
-      </div>
-      </div>
 
         <ActionFooter />
       </div>
@@ -202,7 +201,7 @@ function Input({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-[32px] px-2 rounded-sm border border-border bg-transparent
+        className="h-[32px] px-2 rounded-sm border border-[#22242d] bg-transparent
         text-xs text-textPrimary placeholder:text-textTertiary
         hover:bg-secondaryStroke/10 focus:outline-none focus:border-textPrimary/20"
       />

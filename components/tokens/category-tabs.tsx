@@ -22,7 +22,7 @@ export const CategoryTabs = memo(function CategoryTabs() {
   );
 
   return (
-    <div className="flex gap-1 border-b border-border bg-muted/20 px-4">
+    <div className="flex gap-1 border-b border-[#22242d] bg-muted/20 px-4">
       {categories.map((category) => (
         <button
           key={category.value}

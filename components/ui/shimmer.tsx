@@ -26,7 +26,7 @@ export function TokenCardShimmer() {
     <div
       className={cn(
         "group relative w-full overflow-hidden",
-        "bg-backgroundSecondary border-b border-border"
+        "bg-backgroundSecondary border-b border-[#22242d]"
       )}
     >
       {/* LEFT HOVER ACTIONS */}
@@ -104,7 +104,7 @@ export function HeaderSkeleton() {
 
       {/* Input Container */}
       <div className="flex items-center gap-2">
-        <div className="overflow-hidden whitespace-nowrap border border-border flex flex-row h-[28px] pl-[4px] gap-[6px] justify-start items-center rounded-full">
+        <div className="overflow-hidden whitespace-nowrap border border-[#22242d] flex flex-row h-[28px] pl-[4px] gap-[6px] justify-start items-center rounded-full">
           {/* Zap icon */}
           <Shimmer className="h-[14px] w-[14px] rounded" />
           {/* Input */}
@@ -112,7 +112,7 @@ export function HeaderSkeleton() {
           {/* SOL icon */}
           <Shimmer className="h-[14px] w-[14px] rounded-full" />
           {/* Presets */}
-          <div className="border-l border-border flex h-full pr-[2px] pl-[2px] gap-[3px] justify-center items-center">
+          <div className="border-l border-[#22242d] flex h-full pr-[2px] pl-[2px] gap-[3px] justify-center items-center">
             <Shimmer className="h-[22px] w-[22px] rounded-[4px]" />
             <Shimmer className="h-[22px] w-[22px] rounded-[4px]" />
             <Shimmer className="h-[22px] w-[22px] rounded-[4px]" />

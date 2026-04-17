@@ -73,14 +73,14 @@ export default function PulseToolbar() {
         </IconButton>
 
         {/* Crosshair + settings */}
-        <button className="group w-8 h-8 rounded-full bg-background hover:bg-primaryStroke/60 relative">
+        <button className="group w-8 h-8 rounded-full bg-[#06070b] hover:bg-primaryStroke/60 relative">
           <Crosshair size={16} className="w-4 h-4 text-textSecondary group-hover:text-textPrimary mx-auto mt-[6px]" />
           <Settings size={16} className="w-3 h-3 text-textSecondary group-hover:text-textPrimary absolute bottom-0 right-0" />
         </button>
 
         {/* Wallet */}
         <button
-          className="h-8 px-3 gap-2 border border-border rounded-full
+          className="h-8 px-3 gap-2 border border-[#22242d] rounded-full
                      flex items-center hover:bg-primaryStroke/35 transition"
         >
           <Wallet size={16} className="w-4 h-4 text-textSecondary group-hover:text-textPrimary" />
@@ -93,7 +93,7 @@ export default function PulseToolbar() {
         {/* Amount input (tablet only) */}
         <div className="hidden sm:block lg:hidden">
           <div
-            className="border border-border h-8 min-w-[216px]
+            className="border border-[#22242d] h-8 min-w-[216px]
                        px-3 gap-2 rounded-full flex items-center
                        hover:bg-primaryStroke/35 transition"
           >
@@ -117,7 +117,7 @@ export default function PulseToolbar() {
 
 function IconButton({ children }: { children: React.ReactNode }) {
   return (
-    <button className="group w-8 h-8 rounded-full bg-background hover:bg-primaryStroke/60 flex items-center justify-center transition">
+    <button className="group w-8 h-8 rounded-full bg-[#06070b] hover:bg-primaryStroke/60 flex items-center justify-center transition">
       <div className="w-4 h-4 text-textSecondary group-hover:text-textPrimary">
         {children}
       </div>
@@ -129,10 +129,9 @@ function Preset({ label, active }: { label: string; active?: boolean }) {
   return (
     <button
       className={`w-6 h-6 rounded flex items-center justify-center text-xs font-medium
-        ${
-          active
-            ? "text-primaryBlue hover:text-primaryBlueHover hover:bg-primaryBlueHover/10"
-            : "text-textSecondary hover:bg-primaryStroke/60"
+        ${active
+          ? "text-primaryBlue hover:text-primaryBlueHover hover:bg-primaryBlueHover/10"
+          : "text-textSecondary hover:bg-primaryStroke/60"
         } transition`}
     >
       {label}

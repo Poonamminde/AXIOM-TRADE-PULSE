@@ -56,18 +56,18 @@ export const TokenGrid = memo(function TokenGrid() {
               return true;
             }
           }
-          
+
           const tokenText = `${token.name} ${token.symbol}`.toLowerCase();
-          
+
           return categoryFilters.selectedProtocols.some((protocol) => {
             const protocolLower = protocol.toLowerCase().trim();
-            
+
             if (!protocolLower) return false;
-            
+
             if (tokenText.includes(protocolLower)) {
               return true;
             }
-            
+
             const variations = protocolVariations[protocol] || [protocolLower];
             return variations.some((variation) => {
               const variationLower = variation.toLowerCase().trim();
@@ -152,18 +152,18 @@ export const TokenGrid = memo(function TokenGrid() {
   }
 
   const categories: Array<{ key: TokenCategory; label: string; badgeColor: string }> = [
-    { 
-      key: "new-pairs", 
+    {
+      key: "new-pairs",
       label: "New Pairs",
       badgeColor: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
     },
-    { 
-      key: "final-stretch", 
+    {
+      key: "final-stretch",
       label: "Final Stretch",
       badgeColor: "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200"
     },
-    { 
-      key: "migrated", 
+    {
+      key: "migrated",
       label: "Migrated",
       badgeColor: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200"
     },
@@ -201,11 +201,11 @@ export const TokenGrid = memo(function TokenGrid() {
             <div className="grid grid-cols-1 lg:grid-cols-3 h-full">
               {categories.map((category) => (
                 <div key={category.key} className="h-full flex flex-col min-h-0">
-                  <div className="border border-l-0 border-t-0 border-r-1 border-b-1 border-border px-[12px] py-[8px]">
+                  <div className="border border-l-0 border-t-0 border-r-1 border-b-1 border-[#22242d] px-[12px] py-[8px]">
                     <HeaderSkeletonLoader />
                   </div>
 
-                  <div className="flex-1 min-h-0 overflow-y-auto space-y-4 p-[12px] border border-border">
+                  <div className="flex-1 min-h-0 overflow-y-auto space-y-4 p-[12px] border border-[#22242d]">
                     <CardSkeleton />
                     <CardSkeleton />
                     <CardSkeleton />
@@ -218,18 +218,18 @@ export const TokenGrid = memo(function TokenGrid() {
             <div className="grid grid-cols-1 lg:grid-cols-3 h-full">
               {categories.map((category) => (
                 <div key={category.key} className="h-full flex flex-col min-h-0 ">
-                  <div className="border border-l-0 border-t-0 border-r-1 border-b-1 border-border px-[12px] py-[8px]">
-                    <Header category={category.key}/>
+                  <div className="border border-l-0 border-t-0 border-r-1 border-b-1 border-[#22242d] px-[12px] py-[8px]">
+                    <Header category={category.key} />
                   </div>
 
-                  <div className="flex-1 min-h-0 overflow-y-auto border border-border">
-                    { tokensByCategory[category.key].map((token) => (
-                        <TokenCard
-                          key={token.id}
-                          token={token}
-                          onClick={() => handleCardClick(token)}
-                        />
-                      ))
+                  <div className="flex-1 min-h-0 overflow-y-auto border border-[#22242d]">
+                    {tokensByCategory[category.key].map((token) => (
+                      <TokenCard
+                        key={token.id}
+                        token={token}
+                        onClick={() => handleCardClick(token)}
+                      />
+                    ))
                     }
                   </div>
                 </div>

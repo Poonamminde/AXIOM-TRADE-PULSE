@@ -14,7 +14,7 @@ export const TokenTable = memo(function TokenTable() {
   return (
     <ErrorBoundary>
       <FilterProvider>
-        <div className="w-full h-full flex flex-col overflow-hidden rounded-md border border-border bg-card shadow-sm bg-backgroundSecondary">
+        <div className="w-full h-full flex flex-col overflow-hidden rounded-md border border-[#22242d] bg-card shadow-sm bg-backgroundSecondary">
           {/* Category Tabs - Only visible on small/medium screens */}
           <div className="block lg:hidden shrink-0">
             <CategoryTabs />

@@ -56,12 +56,12 @@ export function PresetTooltip({ children }: PresetTooltipProps) {
             onMouseEnter={() => setShow(true)}
             onMouseLeave={() => setShow(false)}
           >
-            <div className="bg-backgroundTertiary border border-border rounded-[4px] shadow-lg p-1 pointer-events-auto">
+            <div className="bg-backgroundTertiary border border-[#22242d] rounded-[4px] shadow-lg p-1 pointer-events-auto">
               <div className="flex flex-col gap-1">
                 {presetData.map((item, index) => (
                   <div key={index} className="flex items-center gap-2">
                     <div className="flex-shrink-0">{item.icon}</div>
-                    <span className={`text-xs font-medium ${index === 1 ? "text-yellow-500" : "text-gray-400" }`}>{item.value}</span>
+                    <span className={`text-xs font-medium ${index === 1 ? "text-yellow-500" : "text-gray-400"}`}>{item.value}</span>
                   </div>
                 ))}
               </div>

@@ -145,3 +145,6 @@ body {
     --tw-bg-opacity: 1;
     background-color: rgb(var(--background-secondary) / var(--tw-bg-opacity, 1));
 }
+body {
+  @apply bg-[#06070b] text-white font-sans;
+}
